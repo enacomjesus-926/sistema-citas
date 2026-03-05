@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.1s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/admin/PendingAuditList.tsx:3:8
+Type error: 'React' is declared but its value is never read.
+
+  1 | 'use client'
+  2 |
+> 3 | import React, { useState } from 'react'
+    |        ^
+  4 | import { Clock, MapPin, Eye, AlertTriangle } from 'lucide-react'
+  5 | import AuditModal from './AuditModal'
+  6 |
+Next.js build worker exited with code: 1 and signal: null

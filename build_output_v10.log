@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.8s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/admin/reports/page.tsx:4:1
+Type error: 'createClient' is declared but its value is never read.
+
+  2 |
+  3 | import { useState, useEffect } from 'react'
+> 4 | import { createClient } from '@/lib/supabase/client'
+    | ^
+  5 | import { Calendar, Users, CheckCircle } from 'lucide-react'
+  6 |
+  7 | export default function ReportsPage() {
+Next.js build worker exited with code: 1 and signal: null

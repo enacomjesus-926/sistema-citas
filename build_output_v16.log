@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.0s
+  Running TypeScript ...
+Failed to compile.
+
+./src/lib/supabase/middleware.ts:18:58
+Type error: 'options' is declared but its value is never read.
+
+  16 |                 },
+  17 |                 setAll(cookiesToSet) {
+> 18 |                     cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
+     |                                                          ^
+  19 |                     supabaseResponse = NextResponse.next({
+  20 |                         request,
+  21 |                     })
+Next.js build worker exited with code: 1 and signal: null

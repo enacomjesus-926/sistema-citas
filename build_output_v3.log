@@ -1,0 +1,30 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.2s
+  Running TypeScript ...
+Failed to compile.
+
+.next/dev/types/validator.ts:207:31
+Type error: Type 'typeof import("C:/Sistema Citas/sistema-citas/src/app/api/admin/profiles/%5Bid%5D/audit/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/admin/profiles/%5Bid%5D/audit">'.
+  Types of property 'POST' are incompatible.
+    Type '(request: Request, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ name: string; id: string; createdAt: Date; updatedAt: Date; userId: string; slug: string; status: ProfileStatus; ... 7 more ...; telegramId: string | null; }> | NextResponse<...>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{}>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{}>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{}>' but required in type '{ id: string; }'.
+
+  205 |   type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/profiles/%5Bid%5D/audit">> = Specific
+  206 |   const handler = {} as typeof import("../../../src/app/api/admin/profiles/%5Bid%5D/audit/route.js")
+> 207 |   type __Check = __IsExpected<typeof handler>
+      |                               ^
+  208 |   // @ts-ignore
+  209 |   type __Unused = __Check
+  210 | }
+Next.js build worker exited with code: 1 and signal: null

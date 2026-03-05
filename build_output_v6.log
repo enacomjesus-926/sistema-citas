@@ -1,0 +1,22 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.8s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/admin/dashboard/page.tsx:1:1
+Type error: 'React' is declared but its value is never read.
+
+> 1 | import React from 'react'
+    | ^
+  2 | import Link from 'next/link'
+  3 | import prisma from '@/lib/prisma'
+  4 | import {
+Next.js build worker exited with code: 1 and signal: null

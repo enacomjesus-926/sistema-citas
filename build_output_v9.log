@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 9.9s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/admin/reports/page.tsx:9:12
+Type error: 'loading' is declared but its value is never read.
+
+   7 | export default function ReportsPage() {
+   8 |     const [stats, setStats] = useState({ totalTotal: 0, completed: 0, pending: 0 })
+>  9 |     const [loading, setLoading] = useState(true)
+     |            ^
+  10 |     const supabase = createClient()
+  11 |
+  12 |     useEffect(() => {
+Next.js build worker exited with code: 1 and signal: null

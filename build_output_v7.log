@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.3s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/admin/layout.tsx:14:5
+Type error: 'Shield' is declared but its value is never read.
+
+  12 |     Menu,
+  13 |     X,
+> 14 |     Shield
+     |     ^
+  15 | } from 'lucide-react'
+  16 | import { createClient } from '@/lib/supabase/client'
+  17 | import { brand } from '@/config/brand'
+Next.js build worker exited with code: 1 and signal: null

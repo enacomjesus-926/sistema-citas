@@ -1,0 +1,152 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  MODEL
+  USER
+}
+
+enum ProfileStatus {
+  DRAFT
+  PENDING_REVIEW
+  ACTIVE
+  REJECTED
+  BANNED
+}
+
+enum VerificationLevel {
+  BASIC
+  VERIFIED
+  VIP
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  role          UserRole  @default(USER)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  profile       Profile?
+
+  @@map("users")
+}
+
+model Profile {
+  id                String            @id @default(uuid())
+  userId            String            @unique @map("user_id")
+  slug              String            @unique
+  name              String            @default("")
+  status            ProfileStatus     @default(DRAFT)
+
+  verificationLevel VerificationLevel @default(BASIC) @map("verification_level")
+  isOnline          Boolean           @default(false) @map("is_online")
+  isElite           Boolean           @default(false) @map("is_elite")
+  
+  city              String
+  region            String
+  pricePerHour      Int?              @map("price_per_hour")
+  coordinates       Json              // { lat: number, lng: number }
+  
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  details           ProfileDetails?
+  media             Media[]
+  auditLogs         AuditLog[]
+  appointments      Appointment[]
+  telegramId        String?           @map("telegram_id")
+
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  @@index([city])
+  @@index([status])
+  @@index([verificationLevel])
+  @@map("profiles")
+}
+
+model ProfileDetails {
+  id          String   @id @default(uuid())
+  profileId   String   @unique @map("profile_id")
+  age         Int
+  ethnicity   String?
+  height      Float?
+  eyes        String?
+  languages   String[] // Array de strings
+  services    Json     // Array de objetos { name: string, price: number, description: string }
+  
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("profile_details")
+}
+
+model Media {
+  id          String    @id @default(uuid())
+  profileId   String    @map("profile_id")
+  url         String
+  type        MediaType @default(IMAGE)
+  isBlurred   Boolean   @default(false) @map("is_blurred")
+  order       Int       @default(0)
+  
+  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("media")
+}
+
+model Appointment {
+  id              String            @id @default(uuid())
+  profileId       String            @map("profile_id")
+  clientName      String            @map("client_name")
+  clientEmail     String            @map("client_email")
+  clientPhone     String?           @map("client_phone")
+  scheduledAt     DateTime          @map("scheduled_at")
+  durationMinutes Int               @default(60) @map("duration_minutes")
+  status          AppointmentStatus @default(PENDING)
+  notes           String?
+  
+  profile         Profile           @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  @@map("appointments")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  profileId   String   @map("profile_id")
+  action      String   // e.g., "STATUS_CHANGE", "VERIFICATION_CHANGE"
+  oldValue    String?  @map("old_value")
+  newValue    String?  @map("new_value")
+  metadata    Json?
+  
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}

@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 7.9s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/superadmin/organizations/page.tsx:4:27
+Type error: 'Layout' is declared but its value is never read.
+
+  2 | import { redirect } from 'next/navigation'
+  3 | import Navbar from '@/components/Navbar'
+> 4 | import { Plus, Building2, Layout, ChevronRight, Globe, Shield } from 'lucide-react'
+    |                           ^
+  5 |
+  6 | export default async function OrganizationsPage() {
+  7 |     const supabase = await createClient()
+Next.js build worker exited with code: 1 and signal: null

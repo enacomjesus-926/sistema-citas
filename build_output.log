@@ -1,0 +1,247 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 8 errors:
+./node_modules/pg/lib/connection-parameters.js:3:13
+Module not found: Can't resolve 'dns'
+  1 | 'use strict'
+  2 |
+> 3 | const dns = require('dns')
+    |             ^^^^^^^^^^^^^^
+  4 |
+  5 | const defaults = require('./defaults')
+  6 |
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pg/lib/connection-parameters.js [Client Component Browser]
+    ./node_modules/pg/lib/client.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/cloudinary/lib/uploader.js:1:12
+Module not found: Can't resolve 'fs'
+> 1 | const fs = require('fs');
+    |            ^^^^^^^^^^^^^
+  2 | const {
+  3 |   extname,
+  4 |   basename
+
+
+
+Import traces:
+  App Route:
+    ./node_modules/cloudinary/lib/uploader.js
+    ./node_modules/cloudinary/lib/cloudinary.js
+    ./node_modules/cloudinary/cloudinary.js
+    ./src/services/mediaService.ts
+    ./src/app/api/media/upload/route.ts
+
+  Client Component Browser:
+    ./node_modules/cloudinary/lib/uploader.js [Client Component Browser]
+    ./node_modules/cloudinary/lib/cloudinary.js [Client Component Browser]
+    ./node_modules/cloudinary/cloudinary.js [Client Component Browser]
+    ./src/lib/cloudinary.ts [Client Component Browser]
+    ./src/app/admin/models/[id]/media/page.tsx [Client Component Browser]
+    ./src/app/admin/models/[id]/media/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/cloudinary/lib/uploader.js [Client Component SSR]
+    ./node_modules/cloudinary/lib/cloudinary.js [Client Component SSR]
+    ./node_modules/cloudinary/cloudinary.js [Client Component SSR]
+    ./src/lib/cloudinary.ts [Client Component SSR]
+    ./src/app/admin/models/[id]/media/page.tsx [Client Component SSR]
+    ./src/app/admin/models/[id]/media/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/cloudinary/lib/utils/analytics/getSDKVersions.js:1:12
+Module not found: Can't resolve 'fs'
+> 1 | const fs = require('fs');
+    |            ^^^^^^^^^^^^^
+  2 | const path = require('path');
+  3 | const sdkCode = 'M'; // Constant per SDK
+  4 |
+
+
+
+Import traces:
+  App Route:
+    ./node_modules/cloudinary/lib/utils/analytics/getSDKVersions.js
+    ./node_modules/cloudinary/lib/utils/index.js
+    ./node_modules/cloudinary/lib/cloudinary.js
+    ./node_modules/cloudinary/cloudinary.js
+    ./src/lib/cloudinary.ts
+    ./src/app/api/upload/sign/route.ts
+
+  Client Component Browser:
+    ./node_modules/cloudinary/lib/utils/analytics/getSDKVersions.js [Client Component Browser]
+    ./node_modules/cloudinary/lib/utils/index.js [Client Component Browser]
+    ./node_modules/cloudinary/lib/cloudinary.js [Client Component Browser]
+    ./node_modules/cloudinary/cloudinary.js [Client Component Browser]
+    ./src/lib/cloudinary.ts [Client Component Browser]
+    ./src/app/admin/models/[id]/media/page.tsx [Client Component Browser]
+    ./src/app/admin/models/[id]/media/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/cloudinary/lib/utils/analytics/getSDKVersions.js [Client Component SSR]
+    ./node_modules/cloudinary/lib/utils/index.js [Client Component SSR]
+    ./node_modules/cloudinary/lib/cloudinary.js [Client Component SSR]
+    ./node_modules/cloudinary/cloudinary.js [Client Component SSR]
+    ./src/lib/cloudinary.ts [Client Component SSR]
+    ./src/app/admin/models/[id]/media/page.tsx [Client Component SSR]
+    ./src/app/admin/models/[id]/media/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/pg-connection-string/index.js:82:70
+Module not found: Can't resolve 'fs'
+  80 |
+  81 |   // Only try to load fs if we expect to read from the disk
+> 82 |   const fs = config.sslcert || config.sslkey || config.sslrootcert ? require('fs') : null
+     |                                                                      ^^^^^^^^^^^^^
+  83 |
+  84 |   if (config.sslcert) {
+  85 |     config.ssl.cert = fs.readFileSync(config.sslcert).toString()
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pg-connection-string/index.js [Client Component Browser]
+    ./node_modules/pg/lib/connection-parameters.js [Client Component Browser]
+    ./node_modules/pg/lib/client.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/pgpass/lib/index.js:4:10
+Module not found: Can't resolve 'fs'
+  2 |
+  3 | var path = require('path')
+> 4 |   , fs = require('fs')
+    |          ^^^^^^^^^^^^^
+  5 |   , helper = require('./helper.js')
+  6 | ;
+  7 |
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pgpass/lib/index.js [Client Component Browser]
+    ./node_modules/pg/lib/client.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/pg/lib/connection.js:93:19
+Module not found: Can't resolve 'net'
+  91 |       }
+  92 |
+> 93 |       const net = require('net')
+     |                   ^^^^^^^^^^^^^^
+  94 |       if (net.isIP && net.isIP(host) === 0) {
+  95 |         options.servername = host
+  96 |       }
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pg/lib/connection.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/pg/lib/stream.js:22:17
+Module not found: Can't resolve 'net'
+  20 | function getNodejsStreamFuncs() {
+  21 |   function getStream(ssl) {
+> 22 |     const net = require('net')
+     |                 ^^^^^^^^^^^^^^
+  23 |     return new net.Socket()
+  24 |   }
+  25 |
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pg/lib/stream.js [Client Component Browser]
+    ./node_modules/pg/lib/connection.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/pg/lib/stream.js:27:17
+Module not found: Can't resolve 'tls'
+  25 |
+  26 |   function getSecureStream(options) {
+> 27 |     const tls = require('tls')
+     |                 ^^^^^^^^^^^^^^
+  28 |     return tls.connect(options)
+  29 |   }
+  30 |   return {
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/pg/lib/stream.js [Client Component Browser]
+    ./node_modules/pg/lib/connection.js [Client Component Browser]
+    ./node_modules/pg/lib/index.js [Client Component Browser]
+    ./node_modules/pg/esm/index.mjs [Client Component Browser]
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Client Component Browser]
+    ./src/app/profile/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

@@ -1,0 +1,1 @@
+ALTER TABLE \" "profile_details\ DROP CONSTRAINT IF EXISTS \profile_details_profile_id_fkey\; ALTER TABLE \profile_details\ ADD CONSTRAINT \profile_details_profile_id_fkey\ FOREIGN KEY (\profile_id\) REFERENCES \profiles\(\id\) ON DELETE CASCADE; NOTIFY pgrst, 'reload schema';  

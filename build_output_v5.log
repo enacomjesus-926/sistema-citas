@@ -1,0 +1,24 @@
+
+> sistema-citas@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local, .env
+
+ÔÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 8.6s
+  Running TypeScript ...
+Failed to compile.
+
+./prisma.config.ts:13:5
+Type error: Object literal may only specify known properties, and 'directUrl' does not exist in type '{ url?: string | undefined; shadowDatabaseUrl?: string | undefined; }'.
+
+  11 |   datasource: {
+  12 |     url: process.env["DATABASE_URL"],
+> 13 |     directUrl: process.env["DIRECT_URL"],
+     |     ^
+  14 |   },
+  15 | });
+  16 |
+Next.js build worker exited with code: 1 and signal: null
